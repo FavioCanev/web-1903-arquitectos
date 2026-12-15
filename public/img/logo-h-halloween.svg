@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg
-   width="97.659157mm"
-   height="41.09322mm"
-   viewBox="0 -2 97.659157 41.09322"
+   width="98.659157mm"
+   height="41.8mm"
+   viewBox="-0.5 -2.2 98.659157 41.8"
    version="1.1"
    xml:space="preserve"
    xmlns="http://www.w3.org/2000/svg">
@@ -27,18 +27,31 @@
        style="fill:#53090A"
        d="m 138.14867,133.49986 a 2.2535,2.2543118 0 0 0 -2.25361,2.25464 2.2535,2.2543118 0 0 0 2.25361,2.25413 2.2535,2.2543118 0 0 0 1.22939,-0.36484 l 0.40824,0.40825 h 0.96738 l -0.86506,-0.86507 a 2.2535,2.2543118 0 0 0 0.51315,-1.43247 2.2535,2.2543118 0 0 0 -2.2531,-2.25464 z m -0.003,0.70952 a 1.5533212,1.5538802 0 0 1 1.55339,1.55391 1.5533212,1.5538802 0 0 1 -0.30695,0.92759 l -0.65526,-0.65526 h -0.96738 l 1.10174,1.10175 a 1.5533212,1.5538802 0 0 1 -0.72554,0.17983 1.5533212,1.5538802 0 0 1 -1.55339,-1.55391 1.5533212,1.5538802 0 0 1 1.55339,-1.55391 z" />
   </g>
-  <!-- Calabaza geométrica reemplazando al 0 (centro x=59.00, y=14.4) -->
-  <g transform="translate(59.00, 14.5)">
-    <!-- Tallo -->
-    <path d="M -2.2,-10.8 C -1.9,-14.3 0.8,-15.8 3.2,-15.2 L 2.2,-12.5 C 1.2,-12.6 0.6,-11.7 0.7,-10.5 Z" fill="#53090A" />
-    <!-- Cuerpo exterior con gajos laterales -->
-    <ellipse cx="-6.3" cy="1.1" rx="7.6" ry="10.9" fill="#E45A05" stroke="#53090A" stroke-width="0.9" />
-    <ellipse cx="6.3" cy="1.1" rx="7.6" ry="10.9" fill="#E45A05" stroke="#53090A" stroke-width="0.9" />
-    <ellipse cx="0" cy="1.1" rx="6.5" ry="11.3" fill="#F5700B" stroke="#53090A" stroke-width="0.9" />
-    <!-- Ojos, nariz y sonrisa tallada -->
-    <polygon points="-7.6,-0.2 -2.6,-0.2 -4.7,-4.2" fill="#53090A" />
-    <polygon points="7.6,-0.2 2.6,-0.2 4.7,-4.2" fill="#53090A" />
-    <polygon points="0,0.4 -1.4,2.8 1.4,2.8" fill="#53090A" />
-    <path d="M -8.0,4.2 L -5.4,6.4 L -3.5,4.6 L -1.2,6.8 L 1.2,6.8 L 3.5,4.6 L 5.4,6.4 L 8.0,4.2 C 6.3,9.0 3.2,10.2 0,10.2 C -3.2,10.2 -6.3,9.0 -8.0,4.2 Z" fill="#53090A" />
+  <!-- Calabaza estilo ilustración cálida sin borde duro (centro x=59.00, y=14.4) -->
+  <g transform="translate(59.00, 14.6)">
+    <!-- Tallo marrón con base acampanada -->
+    <path
+       d="M -2.2,-15.8 C -0.4,-16.4 0.8,-16.0 1.1,-14.6 C 1.5,-12.5 2.7,-11.0 4.5,-10.0 C 1.8,-9.0 -1.5,-9.0 -3.6,-10.0 C -1.9,-11.2 -1.2,-12.8 -1.9,-14.6 Z"
+       fill="#733909" />
+    <!-- Sombra inferior naranja oscuro (silueta lobulada) -->
+    <path
+       d="M -14.6,0.2 C -14.6,-6.2 -9.4,-10.6 -3.8,-10.2 C -1.4,-10.0 1.4,-10.0 3.8,-10.2 C 9.4,-10.6 14.6,-6.2 14.6,0.2 C 14.6,6.8 10.6,11.0 6.2,11.6 C 4.2,12.6 2.0,13.0 0,13.0 C -2.0,13.0 -4.2,12.6 -6.2,11.6 C -10.6,11.0 -14.6,6.8 -14.6,0.2 Z"
+       fill="#FF5E00" />
+    <!-- Gajos naranjas brillantes con pliegues sutiles -->
+    <path
+       d="M -13.6,-0.2 C -13.6,-6.4 -8.8,-10.4 -3.6,-9.8 C -1.2,-9.5 1.2,-9.5 3.6,-9.8 C 8.8,-10.4 13.6,-6.4 13.6,-0.2 C 13.6,5.2 10.4,9.0 6.4,9.8 C 4.3,11.0 2.0,11.3 0,11.3 C -2.0,11.3 -4.3,11.0 -6.4,9.8 C -10.4,9.0 -13.6,5.2 -13.6,-0.2 Z"
+       fill="#FF8B00" />
+    <!-- Líneas de gajos internos -->
+    <path d="M -6.2,-9.6 C -9.6,-5.5 -9.8,4.0 -5.6,10.2" fill="none" stroke="#FF6B00" stroke-width="0.95" stroke-linecap="round" />
+    <path d="M 6.2,-9.6 C 9.6,-5.5 9.8,4.0 5.6,10.2" fill="none" stroke="#FF6B00" stroke-width="0.95" stroke-linecap="round" />
+    <path d="M -2.2,-9.6 C -3.8,-4.5 -3.8,4.5 -1.8,11.2" fill="none" stroke="#FF6B00" stroke-width="0.7" stroke-linecap="round" opacity="0.65" />
+    <path d="M 2.2,-9.6 C 3.8,-4.5 3.8,4.5 1.8,11.2" fill="none" stroke="#FF6B00" stroke-width="0.7" stroke-linecap="round" opacity="0.65" />
+    <!-- Ojos expresivos inclinados, nariz triangular y sonrisa amplia dentada -->
+    <path d="M -7.6,-3.2 C -5.5,-4.0 -3.0,-3.2 -2.0,-1.8 C -2.4,0.4 -4.5,1.2 -6.5,0.6 C -8.0,0.1 -8.4,-1.8 -7.6,-3.2 Z" fill="#420706" />
+    <path d="M 7.6,-3.2 C 5.5,-4.0 3.0,-3.2 2.0,-1.8 C 2.4,0.4 4.5,1.2 6.5,0.6 C 8.0,0.1 8.4,-1.8 7.6,-3.2 Z" fill="#420706" />
+    <polygon points="0,-0.4 -1.9,2.2 1.9,2.2" fill="#420706" />
+    <path
+       d="M -9.2,2.4 L -7.6,4.0 L -5.5,3.5 L -4.1,5.2 L -1.8,4.4 L 0,5.6 L 1.8,4.4 L 4.1,5.2 L 5.5,3.5 L 7.6,4.0 L 9.2,2.4 C 8.0,6.6 4.4,8.6 0,8.6 C -4.4,8.6 -8.0,6.6 -9.2,2.4 Z"
+       fill="#420706" />
   </g>
 </svg>

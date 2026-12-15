@@ -86,6 +86,36 @@
       "alt": "Render de detalle del cielorraso de listones de madera y luminarias colgantes geométricas.",
       "altEn": "Detail render of the slatted wood ceiling and geometric pendant fixtures.",
       "enfoque": "50% 45%"
+    },
+    {
+      "src": "../../assets/proyectos/casa-brisa-morin/13.jpg",
+      "alt": "Render exterior de la piscina y fachada posterior con techo inclinado de madera vista, volumen de ladrillo y alero de concreto en Casa Brisa Morín.",
+      "altEn": "Exterior render of the pool and rear facade with mono-pitched timber roof, brick volume, and exposed concrete beam at Casa Brisa Morín.",
+      "enfoque": "50% 45%"
+    },
+    {
+      "src": "../../assets/proyectos/casa-brisa-morin/14.jpg",
+      "alt": "Render de la terraza junto a la piscina bajo cubierta inclinada de madera vista y grandes mamparas de piso a techo.",
+      "altEn": "Render of the poolside terrace beneath a sloped timber-lined roof and floor-to-ceiling sliding glass doors.",
+      "enfoque": "50% 45%"
+    },
+    {
+      "src": "../../assets/proyectos/casa-brisa-morin/15.jpg",
+      "alt": "Render de fachada lateral con muros de concreto expuesto, celosías verticales de madera y escalera exterior flotante.",
+      "altEn": "Side facade render featuring board-formed concrete walls, vertical timber louvers, and floating exterior stairs.",
+      "enfoque": "50% 45%"
+    },
+    {
+      "src": "../../assets/proyectos/casa-brisa-morin/16.jpg",
+      "alt": "Render de fachada de ingreso combinando volumen superior de ladrillo caravista, celosía de madera y muro de concreto expuesto.",
+      "altEn": "Entry facade render combining an upper face-brick volume, vertical timber screen, and exposed concrete wall.",
+      "enfoque": "50% 45%"
+    },
+    {
+      "src": "../../assets/proyectos/casa-brisa-morin/17.jpg",
+      "alt": "Render del pórtico de acceso en ladrillo caravista con puerta de madera y muro perimetral de concreto visto.",
+      "altEn": "Render of the face-brick entry portico with a timber door and board-formed concrete perimeter wall.",
+      "enfoque": "50% 48%"
     }
   ]
 }

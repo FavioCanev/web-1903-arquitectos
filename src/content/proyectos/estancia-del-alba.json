@@ -175,6 +175,24 @@
       "alt": "Render en contrapicado del ventanal sobre el revestimiento de motivos andinos y vasijas.",
       "altEn": "Low-angle render looking up toward the window above the Andean patterned wall and ceramic vessels.",
       "enfoque": "50% 50%"
+    },
+    {
+      "src": "../../assets/proyectos/estancia-del-alba/renders/11.jpg",
+      "alt": "Render asistido de la biblioteca y zona de juegos con mesas redondas, estantería curva iluminada y discos colgantes de madera con vegetación.",
+      "altEn": "Assisted render of the reading and games lounge with round tables, backlit curved shelving, and suspended wooden ceiling discs with trailing plants.",
+      "enfoque": "50% 48%"
+    },
+    {
+      "src": "../../assets/proyectos/estancia-del-alba/renders/12.jpg",
+      "alt": "Render asistido de las estanterías curvas de madera junto a la columna cilíndrica y zona de lectura.",
+      "altEn": "Assisted render of the curved wooden bookcases beside the cylindrical column and reading tables.",
+      "enfoque": "50% 50%"
+    },
+    {
+      "src": "../../assets/proyectos/estancia-del-alba/renders/13.jpg",
+      "alt": "Render asistido de la cafetería con muro curvo de madera, patrón geométrico andino y plafón circular iluminado.",
+      "altEn": "Assisted render of the coffee lounge featuring curved timber paneling, Andean geometric wall pattern, and a backlit circular ceiling cove.",
+      "enfoque": "50% 50%"
     }
   ]
 }

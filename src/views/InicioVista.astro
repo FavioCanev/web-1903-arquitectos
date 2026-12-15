@@ -16,6 +16,7 @@ interface Props {
 const { lang = "es" } = Astro.props;
 const t = textos(lang);
 
+const MAX_DIAPOSITIVAS_PORTADA = 6;
 const obras = await obrasTerminadas();
 const destacado = obras.find((p) => p.data.destacado);
 const delInicio = obras.filter((p) => p.data.inicio && p.data.fotos.some((f) => f.src));
@@ -24,10 +25,17 @@ const itemsGrilla = [
   ...delInicio.map((proyecto) => ({ proyecto, indiceFoto: 0 })),
   ...delInicio.filter((p) => Boolean(p.data.fotos[1]?.src)).map((proyecto) => ({ proyecto, indiceFoto: 1 })),
 ];
-const fotoPortada = destacado?.data.fotos[destacado.data.portada ?? 0];
-const hayFotoPortada = Boolean(fotoPortada?.src && destacado);
-const imagenOg = fotoPortada?.src
-  ? (await getImage({ src: fotoPortada.src, format: "jpeg", width: 1200 })).src
+const ordenadasPortada = destacado ? [destacado, ...obras.filter((p) => p.id !== destacado.id)] : obras;
+const diapositivas = ordenadasPortada
+  .map((proyecto) => ({
+    proyecto,
+    foto: proyecto.data.fotos[proyecto.data.portada ?? 0] ?? proyecto.data.fotos[0],
+  }))
+  .filter((d) => Boolean(d.foto?.src))
+  .slice(0, MAX_DIAPOSITIVAS_PORTADA);
+const hayFotoPortada = diapositivas.length > 0;
+const imagenOg = diapositivas[0]?.foto?.src
+  ? (await getImage({ src: diapositivas[0].foto.src, format: "jpeg", width: 1200 })).src
   : undefined;
 
 const datosEstructurados = {
@@ -56,24 +64,70 @@ const datosEstructurados = {
   jsonLd={datosEstructurados}
 >
   <!-- La portada queda quieta mientras el listón baja desde la barra; --pausa-portada lo calcula Liston.astro -->
-  <div class:list={["portada-pausa", "liston-sobre", { "portada-pausa--con-foto": hayFotoPortada }]}>
-  <!-- Dos capas fijas: el fondo (la foto) queda por debajo del listón y el contenido, por encima -->
+  <div class:list={["portada-pausa", "liston-sobre", { "portada-pausa--con-foto": hayFotoPortada }]} data-portada-carrusel>
+  <!-- Dos capas fijas: el fondo (las fotos del carrusel) queda por debajo del listón y el contenido, por encima -->
   <div class="pendiente inicio__fondo" aria-hidden={hayFotoPortada ? undefined : "true"}>
-    {fotoPortada?.src && destacado && (
-      <a href={urlProyecto(destacado, lang)} aria-label={`${t.inicio.verProyectoPrefix}${destacado.data.nombre}`}>
-        <Foto src={fotoPortada.src} alt="" clase="inicio__imagen parallax-foto-portada" eager sizes="100vw" enfoque={fotoPortada.enfoque} />
+    {diapositivas.map(({ proyecto, foto }, i) => (
+      <a
+        class:list={["inicio__diapositiva", { "es-activa": i === 0 }]}
+        data-diapositiva={i}
+        href={urlProyecto(proyecto, lang)}
+        aria-label={`${t.inicio.verProyectoPrefix}${proyecto.data.nombre}`}
+        aria-hidden={i === 0 ? undefined : "true"}
+        tabindex={i === 0 ? undefined : -1}
+      >
+        <Foto
+          src={foto.src}
+          alt=""
+          clase="inicio__imagen parallax-foto-portada"
+          eager={i === 0}
+          sizes="100vw"
+          enfoque={foto.enfoque}
+        />
       </a>
-    )}
+    ))}
   </div>
   <section class="inicio liston-sobre" aria-label={t.inicio.portadaAria}>
     <div class="pendiente inicio__foto">
-      <div class="inicio__contenido">
-        {!fotoPortada?.src && <span class="inicio__nota parallax-portada sobre-liston">{t.inicio.fotoPendiente} · {destacado?.data.nombre}</span>}
-        <h1 class="h1 parallax-portada sobre-liston">{t.estudio.lema}</h1>
-        <div class="botones parallax-portada sobre-liston">
-          <a class="boton boton--primario" href={ruta("proyectos", lang)}>{t.inicio.verProyectos}</a>
-          <a class="boton boton--secundario" href={enlaceWhatsapp()}>{t.inicio.escribenosWhatsapp}</a>
+      <div class="inicio__pie">
+        <div class="inicio__contenido">
+          {!hayFotoPortada && <span class="inicio__nota parallax-portada sobre-liston">{t.inicio.fotoPendiente} · {destacado?.data.nombre}</span>}
+          <h1 class="h1 parallax-portada sobre-liston">{t.estudio.lema}</h1>
+          <div class="botones parallax-portada sobre-liston">
+            <a class="boton boton--primario" href={ruta("proyectos", lang)}>{t.inicio.verProyectos}</a>
+            <a class="boton boton--secundario" href={enlaceWhatsapp()}>{t.inicio.escribenosWhatsapp}</a>
+          </div>
         </div>
+        {diapositivas.length > 1 && (
+          <div class="inicio__controles parallax-portada" role="group" aria-label={t.inicio.controlesPortada} hidden data-portada-controles>
+            {diapositivas.map(({ proyecto }, i) => (
+              <button
+                type="button"
+                class="inicio__punto"
+                data-ir={i}
+                aria-label={t.inicio.irADiapositiva(i + 1, diapositivas.length, proyecto.data.nombre)}
+                aria-current={i === 0 ? "true" : undefined}
+              />
+            ))}
+            <button
+              type="button"
+              class="inicio__pausa"
+              data-pausa
+              aria-pressed="false"
+              aria-label={t.inicio.pausarPortada}
+              data-pausar={t.inicio.pausarPortada}
+              data-reanudar={t.inicio.reanudarPortada}
+            >
+              <svg class="inicio__icono--pausar" width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="1.5" width="2.5" height="9" rx="0.8" />
+                <rect x="7.5" y="1.5" width="2.5" height="9" rx="0.8" />
+              </svg>
+              <svg class="inicio__icono--reanudar" width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M3 1.8 L10 6 L3 10.2 Z" />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -92,35 +146,219 @@ const datosEstructurados = {
   </section>
 </Layout>
 
+<script>
+  const INTERVALO_MS = 5000;
+  let limpiarCarrusel: (() => void) | null = null;
+
+  function iniciarCarruselPortada() {
+    limpiarCarrusel?.();
+    limpiarCarrusel = null;
+
+    const raiz = document.querySelector<HTMLElement>("[data-portada-carrusel]");
+    const controles = raiz?.querySelector<HTMLElement>("[data-portada-controles]");
+    const diapositivas = [...(raiz?.querySelectorAll<HTMLAnchorElement>("[data-diapositiva]") ?? [])];
+    if (!raiz || !controles || diapositivas.length < 2) return;
+
+    controles.hidden = false;
+    const puntos = [...controles.querySelectorAll<HTMLButtonElement>("[data-ir]")];
+    const btnPausa = controles.querySelector<HTMLButtonElement>("[data-pausa]");
+    const reducir = matchMedia("(prefers-reduced-motion: reduce)");
+
+    let activa = 0;
+    let pausadoUsuario = reducir.matches;
+    let enPausaTemporal = false;
+    let temporizador: number | undefined;
+
+    const precargar = (indice: number) => {
+      const img = diapositivas[indice]?.querySelector<HTMLImageElement>("img");
+      if (img && img.loading === "lazy") img.loading = "eager";
+    };
+
+    const ir = (indice: number) => {
+      const siguiente = ((indice % diapositivas.length) + diapositivas.length) % diapositivas.length;
+      if (siguiente === activa) return;
+
+      diapositivas.forEach((slide, i) => {
+        const esActiva = i === siguiente;
+        slide.classList.toggle("es-activa", esActiva);
+        if (esActiva) {
+          slide.removeAttribute("aria-hidden");
+          slide.removeAttribute("tabindex");
+        } else {
+          slide.setAttribute("aria-hidden", "true");
+          slide.setAttribute("tabindex", "-1");
+        }
+      });
+
+      puntos.forEach((punto, i) => {
+        if (i === siguiente) punto.setAttribute("aria-current", "true");
+        else punto.removeAttribute("aria-current");
+      });
+
+      activa = siguiente;
+      precargar((activa + 1) % diapositivas.length);
+    };
+
+    const detener = () => {
+      if (temporizador !== undefined) {
+        clearInterval(temporizador);
+        temporizador = undefined;
+      }
+    };
+
+    const programar = () => {
+      detener();
+      if (pausadoUsuario || enPausaTemporal || document.hidden || reducir.matches) return;
+      precargar((activa + 1) % diapositivas.length);
+      temporizador = window.setInterval(() => ir(activa + 1), INTERVALO_MS);
+    };
+
+    const actualizarBotonPausa = () => {
+      if (!btnPausa) return;
+      btnPausa.setAttribute("aria-pressed", String(pausadoUsuario));
+      btnPausa.setAttribute(
+        "aria-label",
+        pausadoUsuario ? (btnPausa.dataset.reanudar ?? "Reanudar") : (btnPausa.dataset.pausar ?? "Pausar"),
+      );
+    };
+
+    const onPunto = (e: Event) => {
+      const i = Number((e.currentTarget as HTMLElement).dataset.ir);
+      if (Number.isFinite(i)) {
+        ir(i);
+        programar();
+      }
+    };
+    const onPausaClick = () => {
+      pausadoUsuario = !pausadoUsuario;
+      actualizarBotonPausa();
+      programar();
+    };
+    const onEntrar = () => { enPausaTemporal = true; detener(); };
+    const onSalir = () => { enPausaTemporal = false; programar(); };
+    const onFocusIn = () => { enPausaTemporal = true; detener(); };
+    const onFocusOut = (e: FocusEvent) => {
+      if (!raiz.contains(e.relatedTarget as Node | null)) {
+        enPausaTemporal = false;
+        programar();
+      }
+    };
+    const onVisibilidad = () => {
+      if (document.hidden) detener();
+      else programar();
+    };
+    const onCambioMovimiento = () => {
+      if (reducir.matches) {
+        pausadoUsuario = true;
+        actualizarBotonPausa();
+        detener();
+      }
+    };
+
+    puntos.forEach((p) => p.addEventListener("click", onPunto));
+    btnPausa?.addEventListener("click", onPausaClick);
+    raiz.addEventListener("pointerenter", onEntrar);
+    raiz.addEventListener("pointerleave", onSalir);
+    raiz.addEventListener("focusin", onFocusIn);
+    raiz.addEventListener("focusout", onFocusOut);
+    document.addEventListener("visibilitychange", onVisibilidad);
+    reducir.addEventListener("change", onCambioMovimiento);
+
+    actualizarBotonPausa();
+    programar();
+
+    limpiarCarrusel = () => {
+      detener();
+      puntos.forEach((p) => p.removeEventListener("click", onPunto));
+      btnPausa?.removeEventListener("click", onPausaClick);
+      raiz.removeEventListener("pointerenter", onEntrar);
+      raiz.removeEventListener("pointerleave", onSalir);
+      raiz.removeEventListener("focusin", onFocusIn);
+      raiz.removeEventListener("focusout", onFocusOut);
+      document.removeEventListener("visibilitychange", onVisibilidad);
+      reducir.removeEventListener("change", onCambioMovimiento);
+    };
+  }
+
+  document.addEventListener("astro:page-load", iniciarCarruselPortada);
+  document.addEventListener("astro:before-preparation", () => {
+    limpiarCarrusel?.();
+    limpiarCarrusel = null;
+  });
+</script>
+
 <style>
   /* Portada fija durante la pausa. Fondo y contenido comparten la misma celda y quedan fijos juntos;
      el sticky crea su propia capa, por eso son dos: el fondo debajo del listón y el contenido encima. */
   .portada-pausa { display: grid; }
   .portada-pausa > .inicio__fondo,
   .portada-pausa > .inicio { grid-area: 1 / 1; position: sticky; top: var(--alto-nav, 0px); }
-  .inicio__fondo { z-index: 0; border-radius: 0; padding: 0; contain: size; overflow: clip; height: 100%; } /* la foto llena el espacio de la portada y nunca se desborda debajo */
+  .inicio__fondo { display: grid; z-index: 0; border-radius: 0; padding: 0; contain: size; overflow: clip; height: 100%; } /* las fotos llenan la portada y nunca se desbordan debajo */
   .inicio__fondo :global(.inicio__imagen) { width: 100%; height: 100%; }
-  /* La foto de la portada es un enlace al proyecto. El contenido va encima, así que deja pasar los clics
-     (solo los botones los reciben) para que un clic en la foto llegue al enlace. */
-  .inicio__fondo a { display: grid; width: 100%; height: 100%; }
-  .inicio__fondo a > :global(*), .inicio__fondo a::after { grid-area: 1 / 1; }
-  /* Velo oscuro plano sobre la foto (negro al 40 %, sin degradado): da contraste al titular blanco (WCAG 2.2 AA, ADR 0013) */
-  .inicio__fondo a::after { content: ""; background: rgb(0 0 0 / 0.4); pointer-events: none; }
-  .inicio__fondo a:focus-visible { outline-offset: -6px; }
+  /* Las diapositivas se superponen en la misma celda y alternan con un fundido suave.
+     Un único velo oscuro plano (negro al 40 %) se mantiene constante por encima para preservar contraste durante el cruce (WCAG 2.2 AA, ADR 0013). */
+  .inicio__diapositiva {
+    grid-area: 1 / 1; display: grid; width: 100%; height: 100%;
+    background: none; box-shadow: none; border-radius: 0;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.8s var(--curva), visibility 0s linear 0.8s;
+  }
+  .inicio__diapositiva.es-activa {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity 0.8s var(--curva), visibility 0s;
+  }
+  .inicio__diapositiva > :global(*) { grid-area: 1 / 1; }
+  .inicio__fondo::after { content: ""; grid-area: 1 / 1; z-index: 1; background: rgb(0 0 0 / 0.4); pointer-events: none; }
+  .inicio__diapositiva:focus-visible { outline-offset: -6px; }
   .inicio { pointer-events: none; overflow: clip; }
-  .inicio .botones { pointer-events: auto; }
+  .inicio .botones,
+  .inicio__controles { pointer-events: auto; }
   .inicio { z-index: var(--capa-contenido); --velo: var(--velo-pendiente); } /* el velo toma el color del fondo de la portada */
   .inicio .inicio__foto { background: transparent; }
   /* Espacio de la pausa: el sticky solo se mueve dentro del contenido del contenedor, no en su relleno. */
   .portada-pausa::after { content: ""; grid-row: 2; height: var(--pausa-portada, 0px); }
   .inicio__foto {
-    min-height: clamp(520px, 78vh, 820px); border-radius: 0; align-content: end; justify-items: start;
+    display: grid; min-height: clamp(520px, 78vh, 820px); border-radius: 0; align-content: end; justify-items: stretch;
     text-align: left; padding: var(--e8) var(--margen);
   }
+  .inicio__pie {
+    width: 100%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: var(--e3) var(--e4);
+  }
   .inicio__contenido { display: grid; gap: var(--e3); max-width: 760px; text-transform: none; letter-spacing: normal; font-weight: 400; }
+  /* Controles mínimos discretos del carrusel: barras diminutas + botón de pausa translúcido con área táctil WCAG >= 24 px. */
+  .inicio__controles {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px 6px; border-radius: 999px;
+    background: rgb(0 0 0 / 0.24);
+  }
+  .inicio__punto {
+    width: 24px; height: 24px; padding: 0; border: 0; border-radius: 999px;
+    background: transparent; cursor: pointer; display: grid; place-items: center;
+  }
+  .inicio__punto::before {
+    content: ""; width: 6px; height: 6px; border-radius: 999px;
+    background: rgb(253 253 253 / 0.48);
+    transition: width var(--dur-media) var(--curva), background-color var(--dur-corta) var(--curva);
+  }
+  .inicio__punto:hover::before { background: rgb(253 253 253 / 0.85); }
+  .inicio__punto[aria-current="true"]::before { width: 16px; background: var(--claro); }
+  .inicio__pausa {
+    width: 24px; height: 24px; padding: 0; border: 0; margin-left: 2px; border-radius: 999px;
+    background: transparent; color: rgb(253 253 253 / 0.82); cursor: pointer; display: grid; place-items: center;
+    transition: color var(--dur-corta) var(--curva), background-color var(--dur-corta) var(--curva);
+  }
+  .inicio__pausa:hover { color: var(--claro); background: rgb(253 253 253 / 0.14); }
+  .inicio__punto:focus-visible,
+  .inicio__pausa:focus-visible { outline: 2px solid var(--claro); outline-offset: 1px; }
+  .inicio__icono--reanudar { display: none; }
+  .inicio__pausa[aria-pressed="true"] .inicio__icono--pausar { display: none; }
+  .inicio__pausa[aria-pressed="true"] .inicio__icono--reanudar { display: block; }
   /* El titular de la portada va sin el rectángulo del velo: ese rectángulo es solo para el texto que cruza el listón.
      Solo pasa a blanco cuando hay foto (con su velo oscuro); si falta la foto, conserva el vino sobre el fondo pendiente. */
   .inicio__contenido h1 { background: none; box-shadow: none; }
   .portada-pausa--con-foto .inicio__contenido h1 { color: var(--claro); }
   .inicio__nota { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vino-2); }
+  @media (max-width: 720px) {
+    .inicio__pie { flex-direction: column; align-items: flex-start; }
+  }
 </style>

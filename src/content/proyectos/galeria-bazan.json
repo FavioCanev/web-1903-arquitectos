@@ -56,6 +56,36 @@
       "alt": "Render de la oficina con estantería modular de madera, mesa de reuniones y vista panorámica hacia la ciudad.",
       "altEn": "Render of the upper office with modular timber shelving, meeting table, and panoramic city views.",
       "enfoque": "50% 48%"
+    },
+    {
+      "src": "../../assets/proyectos/galeria-bazan/09.jpg",
+      "alt": "Render de la cocina abierta con isla blanca facetada, piso de baldosas geométricas y luminarias colgantes negras.",
+      "altEn": "Render of the open kitchen featuring a faceted white island, patterned tile flooring, and black cage pendant lights.",
+      "enfoque": "50% 50%"
+    },
+    {
+      "src": "../../assets/proyectos/galeria-bazan/10.jpg",
+      "alt": "Render frontal de la cocina en tonos topo y madera integrada con la estantería iluminada de la sala.",
+      "altEn": "Front render of the taupe and wood kitchen integrated with the backlit living-room shelving wall.",
+      "enfoque": "50% 50%"
+    },
+    {
+      "src": "../../assets/proyectos/galeria-bazan/11.jpg",
+      "alt": "Render de la sala de estar con sofá gris, mueble de TV en madera iluminada y ventanal hacia la celosía exterior.",
+      "altEn": "Render of the living room with gray sofa, backlit wooden media wall, and full-height window looking toward the brick screen.",
+      "enfoque": "50% 50%"
+    },
+    {
+      "src": "../../assets/proyectos/galeria-bazan/12.jpg",
+      "alt": "Render del comedor de madera junto al muro translúcido de bloques de vidrio y tríptico de cuadros andinos sobre concreto visto.",
+      "altEn": "Render of the wooden dining area beside a translucent glass-block wall and Andean triptych artwork on exposed concrete.",
+      "enfoque": "50% 48%"
+    },
+    {
+      "src": "../../assets/proyectos/galeria-bazan/13.jpg",
+      "alt": "Render general del área social integrando sala, comedor y cocina frente al muro de concreto visto y cuadros costumbristas.",
+      "altEn": "Overall render of the social area integrating living, dining, and kitchen spaces against an exposed concrete wall with Andean artwork.",
+      "enfoque": "50% 50%"
     }
   ]
 }

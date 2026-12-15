@@ -50,6 +50,10 @@ interface TextosIdioma {
     fotoPendiente: string;
     verProyectos: string;
     escribenosWhatsapp: string;
+    controlesPortada: string;
+    pausarPortada: string;
+    reanudarPortada: string;
+    irADiapositiva: (indice: number, total: number, nombre: string) => string;
     etiquetaEnDesarrollo: string;
     tituloEnDesarrollo: string;
     subtituloEnDesarrollo: string;
@@ -353,6 +357,10 @@ export const TEXTOS: Record<Idioma, TextosIdioma> = {
       fotoPendiente: "Foto pendiente",
       verProyectos: "Ver proyectos",
       escribenosWhatsapp: "Escríbenos por WhatsApp",
+      controlesPortada: "Control del carrusel de portada",
+      pausarPortada: "Pausar cambio automático de portada",
+      reanudarPortada: "Reanudar cambio automático de portada",
+      irADiapositiva: (indice, total, nombre) => `Ver foto ${indice} de ${total}: ${nombre}`,
       etiquetaEnDesarrollo: "En desarrollo",
       tituloEnDesarrollo: "Proyectos en diseño",
       subtituloEnDesarrollo: "Visualizaciones de proyectos que todavía no se construyen.",
@@ -791,6 +799,10 @@ export const TEXTOS: Record<Idioma, TextosIdioma> = {
       fotoPendiente: "Photo pending",
       verProyectos: "View projects",
       escribenosWhatsapp: "Message us on WhatsApp",
+      controlesPortada: "Hero slideshow controls",
+      pausarPortada: "Pause automatic hero slideshow",
+      reanudarPortada: "Resume automatic hero slideshow",
+      irADiapositiva: (indice, total, nombre) => `Show photo ${indice} of ${total}: ${nombre}`,
       etiquetaEnDesarrollo: "In development",
       tituloEnDesarrollo: "Projects in design",
       subtituloEnDesarrollo: "Visualizations of projects not yet built.",

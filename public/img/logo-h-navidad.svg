@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg
-   width="101.5mm"
-   height="44.2mm"
-   viewBox="-1 -4.5 101.5 44.2"
+   width="110.5mm"
+   height="45.8mm"
+   viewBox="-1 -6.2 110.5 45.8"
    version="1.1"
    xml:space="preserve"
    xmlns="http://www.w3.org/2000/svg">
@@ -30,32 +30,62 @@
        style="fill:#53090A"
        d="m 138.14867,133.49986 a 2.2535,2.2543118 0 0 0 -2.25361,2.25464 2.2535,2.2543118 0 0 0 2.25361,2.25413 2.2535,2.2543118 0 0 0 1.22939,-0.36484 l 0.40824,0.40825 h 0.96738 l -0.86506,-0.86507 a 2.2535,2.2543118 0 0 0 0.51315,-1.43247 2.2535,2.2543118 0 0 0 -2.2531,-2.25464 z m -0.003,0.70952 a 1.5533212,1.5538802 0 0 1 1.55339,1.55391 1.5533212,1.5538802 0 0 1 -0.30695,0.92759 l -0.65526,-0.65526 h -0.96738 l 1.10174,1.10175 a 1.5533212,1.5538802 0 0 1 -0.72554,0.17983 1.5533212,1.5538802 0 0 1 -1.55339,-1.55391 1.5533212,1.5538802 0 0 1 1.55339,-1.55391 z" />
   </g>
-  <!-- Luces de Navidad envolviendo al 1 (eje del 1 entre x=7.4 y 12.6, y=8..36) -->
+  <!-- Luces de Navidad con cable verde pino y focos tipo gota según referencia -->
   <g>
+    <!-- Cable curvo envolviendo el asta del 1 con lazada -->
     <path
-       d="M 5.4,11.0 C 10.0,10.2 14.4,12.2 14.2,15.6 C 14.0,19.0 5.4,18.8 5.6,22.4 C 5.8,26.0 14.4,25.6 14.2,29.4 C 14.0,33.2 6.0,33.4 6.2,36.8"
-       fill="none" stroke="#1E5C3A" stroke-width="1.05" stroke-linecap="round" />
-    <!-- Focos coloridos con casquillo y brillo -->
-    <circle cx="5.4" cy="11.2" r="2.0" fill="#FA1103" stroke="#53090A" stroke-width="0.55" />
-    <circle cx="4.8" cy="10.6" r="0.55" fill="#FFFFFF" />
-    <circle cx="13.9" cy="15.7" r="2.0" fill="#FFDE58" stroke="#53090A" stroke-width="0.55" />
-    <circle cx="13.3" cy="15.1" r="0.55" fill="#FFFFFF" />
-    <circle cx="5.7" cy="22.4" r="2.0" fill="#00728A" stroke="#53090A" stroke-width="0.55" />
-    <circle cx="5.1" cy="21.8" r="0.55" fill="#FFFFFF" />
-    <circle cx="14.1" cy="29.3" r="2.0" fill="#18A367" stroke="#53090A" stroke-width="0.55" />
-    <circle cx="13.5" cy="28.7" r="0.55" fill="#FFFFFF" />
-    <circle cx="6.4" cy="36.5" r="2.0" fill="#F5700B" stroke="#53090A" stroke-width="0.55" />
-    <circle cx="5.8" cy="35.9" r="0.55" fill="#FFFFFF" />
+       d="M 4.4,10.5 C 9.2,9.8 14.5,11.8 14.6,15.0 C 14.8,18.2 5.4,17.8 5.2,21.4 C 5.0,25.0 14.4,24.6 14.2,28.4 C 14.0,32.2 5.4,32.8 6.4,36.6 C 7.0,38.4 12.2,38.2 14.4,35.6"
+       fill="none" stroke="#145A32" stroke-width="0.95" stroke-linecap="round" />
+    <!-- Foco 1 rojo (arriba izquierda) -->
+    <g transform="translate(5.0, 12.2) rotate(-25)">
+      <rect x="-0.85" y="-2.2" width="1.7" height="1.1" rx="0.3" fill="#145A32" />
+      <path d="M -1.4,-1.2 C -1.6,0.4 -0.8,2.2 0,2.5 C 0.8,2.2 1.6,0.4 1.4,-1.2 Z" fill="#E83324" />
+      <path d="M -0.6,-0.4 C -0.7,0.4 -0.4,1.1 -0.1,1.5" fill="none" stroke="#FFFFFF" stroke-width="0.38" stroke-linecap="round" />
+    </g>
+    <!-- Foco 2 amarillo dorado (derecha arriba) -->
+    <g transform="translate(15.2, 16.0) rotate(-65)">
+      <rect x="-0.85" y="-2.2" width="1.7" height="1.1" rx="0.3" fill="#145A32" />
+      <path d="M -1.4,-1.2 C -1.6,0.4 -0.8,2.2 0,2.5 C 0.8,2.2 1.6,0.4 1.4,-1.2 Z" fill="#F6B93B" />
+      <path d="M -0.6,-0.4 C -0.7,0.4 -0.4,1.1 -0.1,1.5" fill="none" stroke="#FFFFFF" stroke-width="0.38" stroke-linecap="round" />
+    </g>
+    <!-- Foco 3 celeste (izquierda centro) -->
+    <g transform="translate(4.2, 22.0) rotate(68)">
+      <rect x="-0.85" y="-2.2" width="1.7" height="1.1" rx="0.3" fill="#145A32" />
+      <path d="M -1.4,-1.2 C -1.6,0.4 -0.8,2.2 0,2.5 C 0.8,2.2 1.6,0.4 1.4,-1.2 Z" fill="#2CB5E8" />
+      <path d="M -0.6,-0.4 C -0.7,0.4 -0.4,1.1 -0.1,1.5" fill="none" stroke="#FFFFFF" stroke-width="0.38" stroke-linecap="round" />
+    </g>
+    <!-- Foco 4 verde lima (derecha abajo) -->
+    <g transform="translate(15.2, 29.2) rotate(-72)">
+      <rect x="-0.85" y="-2.2" width="1.7" height="1.1" rx="0.3" fill="#145A32" />
+      <path d="M -1.4,-1.2 C -1.6,0.4 -0.8,2.2 0,2.5 C 0.8,2.2 1.6,0.4 1.4,-1.2 Z" fill="#82C341" />
+      <path d="M -0.6,-0.4 C -0.7,0.4 -0.4,1.1 -0.1,1.5" fill="none" stroke="#FFFFFF" stroke-width="0.38" stroke-linecap="round" />
+    </g>
+    <!-- Foco 5 rojo (pie izquierdo) -->
+    <g transform="translate(5.8, 35.6) rotate(42)">
+      <rect x="-0.85" y="-2.2" width="1.7" height="1.1" rx="0.3" fill="#145A32" />
+      <path d="M -1.4,-1.2 C -1.6,0.4 -0.8,2.2 0,2.5 C 0.8,2.2 1.6,0.4 1.4,-1.2 Z" fill="#E83324" />
+      <path d="M -0.6,-0.4 C -0.7,0.4 -0.4,1.1 -0.1,1.5" fill="none" stroke="#FFFFFF" stroke-width="0.38" stroke-linecap="round" />
+    </g>
+    <!-- Foco 6 amarillo (pie derecho) -->
+    <g transform="translate(14.8, 36.4) rotate(-52)">
+      <rect x="-0.85" y="-2.2" width="1.7" height="1.1" rx="0.3" fill="#145A32" />
+      <path d="M -1.4,-1.2 C -1.6,0.4 -0.8,2.2 0,2.5 C 0.8,2.2 1.6,0.4 1.4,-1.2 Z" fill="#F6B93B" />
+      <path d="M -0.6,-0.4 C -0.7,0.4 -0.4,1.1 -0.1,1.5" fill="none" stroke="#FFFFFF" stroke-width="0.38" stroke-linecap="round" />
+    </g>
   </g>
-  <!-- Gorrito navideño sobre la barra superior del 3 (x=74.8..97.6, y=0) -->
-  <g>
-    <!-- Cono rojo doblado a la derecha -->
+  <!-- Gorrito navideño posicionado sobre la esquina superior derecha del 3 -->
+  <g transform="translate(95.4, 0.2) rotate(14)">
+    <!-- Copa roja inclinada a la derecha -->
     <path
-       d="M 75.5,1.2 C 78.2,-4.0 87.6,-4.6 93.2,-1.8 C 96.0,-0.4 97.4,1.8 97.8,4.0 L 94.2,4.4 C 93.4,2.4 91.5,1.4 89.0,1.4 Z"
-       fill="#D91023" stroke="#53090A" stroke-width="0.85" stroke-linejoin="round" />
-    <!-- Borde blanco afelpado -->
-    <rect x="74.2" y="-0.6" width="17.8" height="3.8" rx="1.9" fill="#FFFFFF" stroke="#53090A" stroke-width="0.8" />
-    <!-- Pompón blanco en la punta -->
-    <circle cx="96.8" cy="5.0" r="2.5" fill="#FFFFFF" stroke="#53090A" stroke-width="0.8" />
+       d="M -7.6,-0.8 C -1.8,-4.8 5.4,-4.8 9.0,-1.8 C 11.2,0.0 11.6,3.4 11.4,5.6 L 10.0,5.8 C 8.6,3.6 7.0,2.0 5.6,1.2 C 5.0,2.8 4.0,3.8 2.8,4.0 Z"
+       fill="#BE2818" stroke="#133C2D" stroke-width="0.95" stroke-linejoin="round" />
+    <!-- Pliegue interno -->
+    <path d="M 3.6,0.4 C 5.2,0.8 6.8,1.8 7.6,3.2" fill="none" stroke="#133C2D" stroke-width="0.9" stroke-linecap="round" />
+    <!-- Borde curvo blanco crema cubriendo la esquina superior derecha del 3 -->
+    <path
+       d="M -11.0,0.8 C -10.0,-1.6 -5.2,-2.0 -1.2,-0.8 C 2.4,0.3 5.0,2.8 4.6,5.4 C 4.4,6.4 3.0,7.0 1.8,6.2 C -0.8,3.6 -4.8,1.6 -9.8,1.8 C -10.8,1.8 -11.2,1.4 -11.0,0.8 Z"
+       fill="#FCF9F4" stroke="#133C2D" stroke-width="0.95" stroke-linejoin="round" />
+    <!-- Pompón redondo crema -->
+    <circle cx="11.2" cy="6.2" r="2.6" fill="#FCF9F4" stroke="#133C2D" stroke-width="0.95" />
   </g>
 </svg>
