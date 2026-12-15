@@ -88,13 +88,15 @@ main > :not(.liston-sobre) > .contenedor,
   border-radius: 999px; font: 500 15px/1 var(--fuente); letter-spacing: 0.02em;
   text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
   transition:
-    transform var(--dur-corta) var(--curva),
-    background-color var(--dur-corta) var(--curva),
-    color var(--dur-corta) var(--curva),
-    border-color var(--dur-corta) var(--curva),
-    text-shadow var(--dur-corta) var(--curva);
+    transform 0.2s var(--ease-out),
+    background-color 0.22s var(--ease-out),
+    color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    text-shadow 0.22s var(--ease-out);
 }
-.boton:hover { transform: translateY(-2px); text-shadow: 0 0 0.45px currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover { transform: translateY(-2px); text-shadow: 0 0 0.45px currentColor; }
+}
 .boton:active { transform: translateY(0) scale(0.98); }
 .boton--primario { background: var(--amarillo); color: var(--vino); }
 .boton--primario:hover { background: var(--naranja); color: var(--vino); }

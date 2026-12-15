@@ -36,21 +36,36 @@ const datos = [d.ciudad, d.area ? `${d.area} m²` : "[m²]", datoOPendiente(d.an
 </Etiqueta>
 
 <style>
-  .tarjeta { display: grid; gap: var(--e2); text-decoration: none; min-width: 0; align-content: start; }
+  .tarjeta {
+    display: grid;
+    gap: var(--e2);
+    text-decoration: none;
+    min-width: 0;
+    align-content: start;
+    transition: transform 0.24s var(--ease-out);
+  }
   .tarjeta[hidden] { display: none; }
-  a.tarjeta :global(.marco img) { transition: transform var(--dur-media) var(--curva); }
+  a.tarjeta :global(.marco img) { transition: transform 0.5s var(--ease-out); }
   a.tarjeta .h3 {
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 6px;
     text-decoration-thickness: 2px;
-    transition: text-decoration-color var(--dur-corta) var(--curva);
+    transition: text-decoration-color 0.2s var(--ease-out);
   }
-  a.tarjeta:hover .h3,
   a.tarjeta:focus-visible .h3 { text-decoration-color: var(--naranja); }
-  a.tarjeta:hover :global(.marco img),
-  a.tarjeta:focus-visible :global(.marco img) { transform: scale(1.03); }
+  a.tarjeta:focus-visible :global(.marco img) { transform: scale(1.035); }
+  @media (hover: hover) and (pointer: fine) {
+    a.tarjeta:hover { transform: translateY(-3px); }
+    a.tarjeta:hover .h3 { text-decoration-color: var(--naranja); }
+    a.tarjeta:hover :global(.marco img) { transform: scale(1.035); }
+  }
+  a.tarjeta:active { transform: translateY(0) scale(0.99); }
   @media (prefers-reduced-motion: reduce) {
+    .tarjeta,
+    a.tarjeta :global(.marco img) { transition: none; }
+    a.tarjeta:hover,
+    a.tarjeta:active,
     a.tarjeta:hover :global(.marco img),
     a.tarjeta:focus-visible :global(.marco img) { transform: none; }
   }
