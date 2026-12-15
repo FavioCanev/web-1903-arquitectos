@@ -20,6 +20,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Caché de imágenes optimizadas de Astro
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/assets
+          key: astro-assets-${{ runner.os }}-${{ hashFiles('src/assets/**', 'astro.config.mjs') }}
+          restore-keys: |
+            astro-assets-${{ runner.os }}-
       - run: npm run check
       - run: npm test
       - run: python3 -m pip install --break-system-packages pillow
