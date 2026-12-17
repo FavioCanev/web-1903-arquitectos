@@ -57,6 +57,11 @@ interface TextosIdioma {
     etiquetaEnDesarrollo: string;
     tituloEnDesarrollo: string;
     subtituloEnDesarrollo: string;
+    churanaEtiqueta: string;
+    churanaTitulo: string;
+    churanaTexto: string;
+    churanaBoton: string;
+    churanaContacto: string;
   };
   grillaFija: {
     etiqueta: string;
@@ -88,6 +93,11 @@ interface TextosIdioma {
     etiquetaEnDesarrollo: string;
     tituloEnDesarrollo: string;
     subtituloEnDesarrollo: string;
+    churanaEtiqueta: string;
+    churanaTitulo: string;
+    churanaTexto: string;
+    churanaBoton: string;
+    churanaContacto: string;
   };
   proyecto: {
     enPrefijo: string;
@@ -364,6 +374,12 @@ export const TEXTOS: Record<Idioma, TextosIdioma> = {
       etiquetaEnDesarrollo: "En desarrollo",
       tituloEnDesarrollo: "Proyectos en diseño",
       subtituloEnDesarrollo: "Visualizaciones de proyectos que todavía no se construyen.",
+      churanaEtiqueta: "Showroom de materiales",
+      churanaTitulo: "Churana, nuestro espacio físico en Cajamarca",
+      churanaTexto:
+        "Reunimos marcas aliadas de acabados, domótica, iluminación y paisajismo interior en Jr. Amancaes 262 para comparar muestras reales antes de construir.",
+      churanaBoton: "Conocer Churana",
+      churanaContacto: "Agendar cita con el estudio",
     },
     grillaFija: {
       etiqueta: "Proyectos",
@@ -396,6 +412,12 @@ export const TEXTOS: Record<Idioma, TextosIdioma> = {
       etiquetaEnDesarrollo: "En desarrollo",
       tituloEnDesarrollo: "Proyectos en diseño",
       subtituloEnDesarrollo: "Visualizaciones de proyectos que todavía no se construyen.",
+      churanaEtiqueta: "Showroom de materiales",
+      churanaTitulo: "Churana, nuestro espacio físico en Cajamarca",
+      churanaTexto:
+        "Reunimos marcas aliadas de acabados, domótica, iluminación y paisajismo interior en Jr. Amancaes 262 para comparar muestras reales antes de construir.",
+      churanaBoton: "Conocer Churana",
+      churanaContacto: "Agendar cita con el estudio",
     },
     proyecto: {
       enPrefijo: " en ",
@@ -806,6 +828,12 @@ export const TEXTOS: Record<Idioma, TextosIdioma> = {
       etiquetaEnDesarrollo: "In development",
       tituloEnDesarrollo: "Projects in design",
       subtituloEnDesarrollo: "Visualizations of projects not yet built.",
+      churanaEtiqueta: "Materials showroom",
+      churanaTitulo: "Churana, our physical showroom in Cajamarca",
+      churanaTexto:
+        "We bring together allied brands in finishes, home automation, lighting, and interior landscaping at Jr. Amancaes 262 so you can compare real samples before building.",
+      churanaBoton: "Explore Churana",
+      churanaContacto: "Schedule a studio visit",
     },
     grillaFija: {
       etiqueta: "Projects",
@@ -838,6 +866,12 @@ export const TEXTOS: Record<Idioma, TextosIdioma> = {
       etiquetaEnDesarrollo: "In development",
       tituloEnDesarrollo: "Projects in design",
       subtituloEnDesarrollo: "Visualizations of projects not yet built.",
+      churanaEtiqueta: "Materials showroom",
+      churanaTitulo: "Churana, our physical showroom in Cajamarca",
+      churanaTexto:
+        "We bring together allied brands in finishes, home automation, lighting, and interior landscaping at Jr. Amancaes 262 so you can compare real samples before building.",
+      churanaBoton: "Explore Churana",
+      churanaContacto: "Schedule a studio visit",
     },
     proyecto: {
       enPrefijo: " in ",

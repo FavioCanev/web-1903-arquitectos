@@ -52,6 +52,7 @@ const datos = [
     class:list={["portada", { "portada--con-foto": Boolean(principal), pendiente: !principal }]}
     aria-label={t.proyecto.portadaAria}
     style={principal ? `background-image:url(${principal.src});background-position:${enfoquePrincipal}` : undefined}
+    transition:name={`proyecto-foto-${proyecto.id}`}
   >
     <div class="contenedor portada__cabecera">
       <!-- Migas encima del título, a la izquierda (como Casa Mulix): así el listón de la derecha nunca las tapa (ADR 0015). -->
@@ -60,7 +61,7 @@ const datos = [
       </nav>
       <div class="portada__titulo-grupo">
         {esRender && <span class="pildora portada__etiqueta"><span class="pildora__larga">{t.proyecto.render}</span><span class="pildora__corta">{t.proyecto.renderCorto}</span>{d.porConfirmar ? t.proyecto.porConfirmar : ""}</span>}
-        <h1 class="portada__titulo">{d.nombre}</h1>
+        <h1 class="portada__titulo" transition:name={`proyecto-titulo-${proyecto.id}`}>{d.nombre}</h1>
       </div>
     </div>
     {!principal && <p class="portada__nota">{t.proyecto.fotoPendiente} · {d.nombre}</p>}

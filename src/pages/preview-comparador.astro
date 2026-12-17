@@ -1,0 +1,228 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import render11 from "../assets/proyectos/estancia-del-alba/renders/11.jpg";
+import foto01 from "../assets/proyectos/estancia-del-alba/01.jpg";
+import render12 from "../assets/proyectos/estancia-del-alba/renders/12.jpg";
+import foto11 from "../assets/proyectos/estancia-del-alba/11.jpg";
+
+const comparaciones = [
+  {
+    id: "comp-1",
+    proyecto: "Estancia del Alba · Salón biblioteca y zona de juegos",
+    nota: "Desliza la línea central para comparar la propuesta visual aprobada con la fotografía de obra terminada.",
+    render: render11,
+    renderAlt: "Propuesta visual de la biblioteca y zona de juegos de Estancia del Alba.",
+    real: foto01,
+    realAlt: "Fotografía de obra terminada del salón de Estancia del Alba.",
+  },
+  {
+    id: "comp-2",
+    proyecto: "Estancia del Alba · Estantería curva y columna",
+    nota: "Misma visual en madera curva de piso a techo: comparación entre renderizado y acabado ejecutado.",
+    render: render12,
+    renderAlt: "Propuesta visual de las estanterías curvas junto a la columna estructural.",
+    real: foto11,
+    realAlt: "Fotografía real de la estantería curva de madera ejecutada.",
+  },
+];
+---
+
+<Layout
+  titulo="Preview: Comparador Propuesta vs. Obra real | 1903 Arquitectos"
+  descripcion="Vista previa interna del comparador interactivo entre propuesta visual y obra terminada."
+  noindex={true}
+>
+  <section class="seccion">
+    <div class="contenedor comparador-cabecera">
+      <span class="etiqueta">Vista previa interna · No indexada</span>
+      <h1 class="h2">Comparador: Propuesta visual vs. Obra real</h1>
+      <p class="texto-2 comparador-bajada">
+        Arrastra el control (o usa las flechas del teclado ← / →) para contrastar los renders de
+        diseño con las fotografías reales del proyecto terminado.
+      </p>
+    </div>
+
+    <div class="contenedor comparador-lista">
+      {
+        comparaciones.map((item) => (
+          <article class="comparador-bloque" data-comparador style="--pos: 50%;">
+            <header class="comparador-meta">
+              <h2 class="h3">{item.proyecto}</h2>
+              <p class="texto-2">{item.nota}</p>
+            </header>
+
+            <div class="comparador-marco">
+              <Image
+                src={item.real}
+                alt={item.realAlt}
+                widths={[800, 1400]}
+                sizes="(max-width: 900px) 100vw, 1100px"
+                class="comparador-img comparador-img--base"
+              />
+
+              <div class="comparador-capa-render" aria-hidden="true">
+                <Image
+                  src={item.render}
+                  alt=""
+                  widths={[800, 1400]}
+                  sizes="(max-width: 900px) 100vw, 1100px"
+                  class="comparador-img"
+                />
+              </div>
+
+              <span class="pildora comparador-etiqueta comparador-etiqueta--izq">
+                Propuesta visual
+              </span>
+              <span class="pildora comparador-etiqueta comparador-etiqueta--der">Obra real</span>
+
+              <div class="comparador-divisor" aria-hidden="true">
+                <span class="comparador-manija">↔</span>
+              </div>
+
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                class="comparador-rango"
+                data-comparador-rango
+                aria-label={`Comparar ${item.proyecto}: 0% obra real, 100% propuesta visual`}
+              />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .comparador-cabecera {
+    display: grid;
+    gap: var(--e3);
+    margin-bottom: var(--e6);
+  }
+
+  .comparador-bajada {
+    max-width: 64ch;
+  }
+
+  .comparador-lista {
+    display: grid;
+    gap: var(--e8);
+  }
+
+  .comparador-bloque {
+    display: grid;
+    gap: var(--e3);
+  }
+
+  .comparador-meta {
+    display: grid;
+    gap: 6px;
+  }
+
+  .comparador-marco {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radio);
+    background: var(--pendiente);
+    user-select: none;
+  }
+
+  .comparador-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .comparador-capa-render {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+    pointer-events: none;
+  }
+
+  .comparador-etiqueta {
+    position: absolute;
+    top: 14px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .comparador-etiqueta--izq {
+    left: 14px;
+  }
+
+  .comparador-etiqueta--der {
+    right: 14px;
+  }
+
+  .comparador-divisor {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos, 50%);
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--claro);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .comparador-manija {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--claro);
+    color: var(--vino);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.28);
+  }
+
+  .comparador-rango {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 5;
+  }
+
+  .comparador-marco:has(.comparador-rango:focus-visible) {
+    outline: 3px solid var(--naranja);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  function iniciarComparadores() {
+    document.querySelectorAll<HTMLElement>("[data-comparador]").forEach((bloque) => {
+      const rango = bloque.querySelector<HTMLInputElement>("[data-comparador-rango]");
+      if (!rango) return;
+      const actualizar = () => {
+        bloque.style.setProperty("--pos", `${rango.value}%`);
+      };
+      rango.addEventListener("input", actualizar);
+      actualizar();
+    });
+  }
+
+  document.addEventListener("astro:page-load", iniciarComparadores);
+</script>

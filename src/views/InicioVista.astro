@@ -144,6 +144,29 @@ const datosEstructurados = {
       <CarruselRenders lang={lang} />
     </div>
   </section>
+
+  <section class="seccion liston-sobre puente-churana">
+    <div class="contenedor sobre-liston puente-churana__reja">
+      <div class="puente-churana__texto">
+        <span class="etiqueta">{t.inicio.churanaEtiqueta}</span>
+        <h2 class="h2">{t.inicio.churanaTitulo}</h2>
+        <p class="texto-2">{t.inicio.churanaTexto}</p>
+      </div>
+      <div class="botones puente-churana__acciones">
+        <a
+          class="boton boton--primario"
+          href="https://faviocanev.github.io/web-churana/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.inicio.churanaBoton}
+        </a>
+        <a class="boton boton--secundario" href={ruta("contacto", lang)}>
+          {t.inicio.churanaContacto}
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <script>
@@ -358,6 +381,11 @@ const datosEstructurados = {
   .inicio__contenido h1 { background: none; box-shadow: none; }
   .portada-pausa--con-foto .inicio__contenido h1 { color: var(--claro); }
   .inicio__nota { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vino-2); }
+  .puente-churana__reja {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--e5);
+  }
+  .puente-churana__texto { display: grid; gap: var(--e2); max-width: 62ch; }
   @media (max-width: 720px) {
     .inicio__pie { flex-direction: column; align-items: flex-start; }
   }
